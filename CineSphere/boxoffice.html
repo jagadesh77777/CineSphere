@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CineSphere - Box Office</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<style>
+
+*{
+margin: 0;
+padding: 0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+  header {
+  width: 100%;
+  z-index: 1000;       
+  display: flex;         
+  justify-content: space-between; 
+  align-items: center;   
+  padding: 20px 60px;
+  background: #132f5a;
+}
+
+nav a{
+color:rgb(94, 194, 12);
+margin-left:25px;
+text-decoration:none;
+font-weight:bold;
+}
+
+body {
+    background: #275967;
+    font-family: 'Segoe UI', sans-serif;
+    color: #189294;
+    margin: 0;
+    padding: 0;
+}
+
+.bo-container {
+  max-width: 1000px;
+  margin: 80px auto 0; 
+}
+
+.bo-card {
+    display: flex;
+    gap: 55px;
+    background: #1a1a1a;
+    padding: 60px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+}
+
+.bo-poster {
+    width: 200px;
+    height: 300px;
+    background: #333;
+    border-radius: 30px;
+}
+
+.info {
+    flex: 1;
+}
+
+.title {
+    font-size: 26px;
+    color: #22bc88;
+    font-weight: bold;
+}
+
+.rating {
+    color: gold;
+    margin: 5px 0;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 11px;
+    margin-top: 25px;
+}
+
+.box {
+    background: #222;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.hit { color: #03f247; }
+.flop { color: #3abb0f; }
+.avg { color: orange; }
+
+.chart-container {
+    margin-top: 30px;
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+footer{
+background:#0b1120;
+text-align:center;
+padding:20px;
+margin-top:40px;
+color:#aaa;
+}
+
+</style>
+
+<header>
+<h1>CineSphere</h1>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="reviews.html">Reviews</a>
+<a href="booking.html">Bookings</a>
+<a href="boxoffice.html">Box Office</a>
+<a href="about.html">About Us</a>
+
+</nav>
+</header>
+
+</head>
+
+<body>
+
+<div class="bo-container">
+
+    <!-- Movie Card -->
+    <div class="bo-card">
+       <img src="images/poster1.png" class="bo-poster">
+
+       
+
+       <div class="info">
+            <div class="title">Dhurandhar: The Revenge</div>
+            <div class="rating">⭐ 4.75 / 5</div>
+
+            <div class="details">
+                <div class="box"><b>Genre:</b> Action Thriller</div>
+                <div class="box"><b>Budget:</b> ₹300 Cr</div>
+                <div class="box"><b>Day 1:</b> ₹210 Cr</div>
+                <div class="box"><b>Total:</b> ₹1800 Cr</div>
+                <div class="box"><b>Profit:</b> ₹600 Cr</div>
+                <div class="box"><b>Verdict:</b> <span class="hit">Blockbuster</span></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="chart-container">
+        <canvas id="boxOfficeChart"></canvas>
+    </div>
+
+</div>
+
+<script>
+const ctx = document.getElementById('boxOfficeChart');
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['Day 1','Day 2','Day 3','Day 4','Day 5','Day 6','Day 7'],
+        datasets: [{
+            label: 'Daily Collection (₹ Cr)',
+            data: [210, 146, 154, 173, 78, 62, 75],
+            borderColor: '#00ffcc',
+            backgroundColor: 'rgba(0,255,204,0.1)',
+            tension: 0.4,
+            fill: true
+        }]
+    },
+    options: {
+        plugins: {
+            legend: {
+                labels: { color: '#fff' }
+            }
+        },
+        scales: {
+            x: {
+                ticks: { color: '#aaa' }
+            },
+            y: {
+                ticks: { color: '#aaa' }
+            }
+        }
+    }
+});
+</script>
+
+<footer>
+  <div class="footer-content">
+    <p>© 2026 CineSphere</p>
+
+    <div class="footer-links">
+      <a href="contact.html">Contact Us</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+
+    <p>Email: info@cinesphere.com</p>
+  </div>
+</footer>
+
+</body>
+</html>
